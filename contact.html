@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Liên hệ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f2ed 0%, #faf8f3 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: rgba(255, 119, 34, 0.1);
+      color: #ff7722;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 119, 34, 0.2);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 119, 34, 0.2);
+      transform: translateX(-4px);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #ff7722 0%, #ffb366 100%);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 32px rgba(255, 119, 34, 0.2);
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-info h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .contact-item {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .contact-item strong {
+      color: #ff7722;
+      min-width: 100px;
+    }
+
+    .contact-item span {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form h2 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ff7722;
+      box-shadow: 0 0 0 3px rgba(255, 119, 34, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: #e74c3c;
+    }
+
+    .form-group input.invalid ~ .error,
+    .form-group textarea.invalid ~ .error {
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, #ff7722 0%, #ffb366 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 119, 34, 0.4);
+    }
+
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      border: 1px solid #c3e6cb;
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 30px 20px;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .contact-info,
+      .contact-form {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">← Quay lại</button>
+
+    <div class="header">
+      <h1>Liên hệ với chúng tôi</h1>
+      <p>Chúng tôi rất muốn nghe từ bạn. Gửi lời nhắn cho chúng tôi!</p>
+    </div>
+
+    <div class="success-message" id="successMessage">
+      ✓ Cảm ơn bạn! Chúng tôi đã nhận được lời nhắn và sẽ liên hệ với bạn sớm nhất.
+    </div>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>📞 Thông tin liên hệ</h2>
+        
+        <div class="contact-item">
+          <strong>📍 Địa chỉ:</strong>
+          <span>123 Đường Nguyễn Huệ<br>Quận 1, TP. Hồ Chí Minh<br>Việt Nam</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>📱 Điện thoại:</strong>
+          <span>1900 1234 56</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>📧 Email:</strong>
+          <span>support@applestore.vn</span>
+        </div>
+
+        <div class="contact-item">
+          <strong>⏰ Giờ mở cửa:</strong>
+          <span>
+            Thứ 2 - Thứ 7: 08:00 - 21:00<br>
+            Chủ nhật: 09:00 - 20:00
+          </span>
+        </div>
+
+        <div class="contact-item">
+          <strong>💬 Hỗ trợ:</strong>
+          <span>
+            Email, Chat, Gọi điện<br>
+            Hỗ trợ 8:00 - 22:00 hàng ngày
+          </span>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h2>✉️ Gửi tin nhắn cho chúng tôi</h2>
+        
+        <div class="form-group">
+          <label>Họ tên *</label>
+          <input type="text" id="fullname" placeholder="Nhập tên của bạn">
+          <span class="error">Vui lòng nhập tên</span>
+        </div>
+
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="Nhập email của bạn">
+          <span class="error" id="email-error">Vui lòng nhập email hợp lệ</span>
+        </div>
+
+        <div class="form-group">
+          <label>Số điện thoại *</label>
+          <input type="tel" id="phone" placeholder="Nhập số điện thoại">
+          <span class="error">Vui lòng nhập số điện thoại hợp lệ</span>
+        </div>
+
+        <div class="form-group">
+          <label>Chủ đề *</label>
+          <input type="text" id="subject" placeholder="Chủ đề của bạn">
+          <span class="error">Vui lòng nhập chủ đề</span>
+        </div>
+
+        <div class="form-group">
+          <label>Nội dung *</label>
+          <textarea id="message" placeholder="Nhập nội dung tin nhắn..."></textarea>
+          <span class="error">Vui lòng nhập nội dung (tối thiểu 10 ký tự)</span>
+        </div>
+
+        <button class="btn-submit" onclick="sendMessage()">Gửi tin nhắn</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Validation functions
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function validatePhone(phone) {
+      const re = /^[\d\s\-\+\(\)]{7,}$/;
+      return re.test(phone.replace(/\s/g, ''));
+    }
+
+    function showError(element) {
+      element.classList.add('invalid');
+    }
+
+    function clearError(element) {
+      element.classList.remove('invalid');
+    }
+
+    // Real-time validation
+    document.getElementById('fullname').addEventListener('blur', function() {
+      if (this.value.trim() === '') {
+        showError(this);
+      } else {
+        clearError(this);
+      }
+    });
+
+    document.getElementById('email').addEventListener('blur', function() {
+      if (this.value.trim() === '' || !validateEmail(this.value)) {
+        showError(this);
+      } else {
+        clearError(this);
+      }
+    });
+
+    document.getElementById('phone').addEventListener('blur', function() {
+      if (this.value.trim() === '' || !validatePhone(this.value)) {
+        showError(this);
+      } else {
+        clearError(this);
+      }
+    });
+
+    document.getElementById('subject').addEventListener('blur', function() {
+      if (this.value.trim() === '') {
+        showError(this);
+      } else {
+        clearError(this);
+      }
+    });
+
+    document.getElementById('message').addEventListener('blur', function() {
+      if (this.value.trim().length < 10) {
+        showError(this);
+      } else {
+        clearError(this);
+      }
+    });
+
+    // Form submission
+    function sendMessage() {
+      const fullname = document.getElementById('fullname');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const subject = document.getElementById('subject');
+      const message = document.getElementById('message');
+      const successMessage = document.getElementById('successMessage');
+
+      let isValid = true;
+
+      // Validate all fields
+      if (fullname.value.trim() === '') {
+        showError(fullname);
+        isValid = false;
+      } else {
+        clearError(fullname);
+      }
+
+      if (email.value.trim() === '' || !validateEmail(email.value)) {
+        showError(email);
+        isValid = false;
+      } else {
+        clearError(email);
+      }
+
+      if (phone.value.trim() === '' || !validatePhone(phone.value)) {
+        showError(phone);
+        isValid = false;
+      } else {
+        clearError(phone);
+      }
+
+      if (subject.value.trim() === '') {
+        showError(subject);
+        isValid = false;
+      } else {
+        clearError(subject);
+      }
+
+      if (message.value.trim().length < 10) {
+        showError(message);
+        isValid = false;
+      } else {
+        clearError(message);
+      }
+
+      if (isValid) {
+        // Save to localStorage
+        try {
+          const messages = JSON.parse(localStorage.getItem('contact-messages') || '[]');
+          messages.push({
+            id: Date.now(),
+            fullname: fullname.value,
+            email: email.value,
+            phone: phone.value,
+            subject: subject.value,
+            message: message.value,
+            timestamp: new Date().toLocaleString(),
+            status: 'pending'
+          });
+          localStorage.setItem('contact-messages', JSON.stringify(messages));
+
+          // Show success message
+          successMessage.classList.add('show');
+          
+          // Reset form
+          fullname.value = '';
+          email.value = '';
+          phone.value = '';
+          subject.value = '';
+          message.value = '';
+
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            successMessage.classList.remove('show');
+          }, 5000);
+        } catch (error) {
+          console.error('Error saving message:', error);
+          alert('Lỗi khi lưu tin nhắn. Vui lòng thử lại.');
+        }
+      }
+    }
+  </script>
+        phone.value = '';
+        subject.value = '';
+        message.value = '';
+      }
+    }
+  </script>
+
+</body>
+</html>

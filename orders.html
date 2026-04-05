@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đơn hàng</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f2ed;
+    }
+
+    .tabs button {
+      margin: 5px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .order {
+      background: white;
+      margin: 10px auto;
+      padding: 10px;
+      width: 250px;
+      border-radius: 10px;
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📦 Đơn hàng</h1>
+
+  <!-- --> TAB 
+  <div class="tabs">
+    <button onclick="filterOrder('pending')">Chờ lấy hàng</button>
+    <button onclick="filterOrder('shipping')">Đang giao</button>
+    <button onclick="filterOrder('done')">Đã giao</button>
+  </div>
+
+  <div id="order-list"></div>
+
+  <script>
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+    const orderList = document.getElementById("order-list");
+
+    // --> HIỂN THỊ
+    function renderOrder(list){
+      orderList.innerHTML = "";
+
+      if(list.length === 0){
+        orderList.innerHTML = "<p>Không có đơn 😢</p>";
+        return;
+      }
+
+      list.forEach((o, index) => {
+        const div = document.createElement("div");
+        div.className = "order";
+
+        let itemsHTML = "";
+        o.items.forEach(i => {
+          itemsHTML += `
+            <div>
+              <img src="${i.img}">
+              <p>${i.name}</p>
+            </div>
+          `;
+        });
+
+        div.innerHTML = `
+          <h3>${o.customer.name}</h3>
+          ${itemsHTML}
+          <button onclick="nextStatus(${index})">Cập nhật trạng thái</button> <!-- -->
+        `;
+
+        orderList.appendChild(div);
+      });
+    }
+
+    // --> FILTER
+    function filterOrder(status){
+      const filtered = orders.filter(o => o.status === status);
+      renderOrder(filtered);
+    }
+
+    // --> CHUYỂN TRẠNG THÁI
+    function nextStatus(index){
+      if(orders[index].status === "pending"){
+        orders[index].status = "shipping";
+      } else if(orders[index].status === "shipping"){
+        orders[index].status = "done";
+      }
+
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      renderOrder(orders);
+    }
+
+    renderOrder(orders);
+  </script>
+
+</body>
+</html>

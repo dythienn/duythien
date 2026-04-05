@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Apple Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f2ed 0%, #faf8f3 100%);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9f7f1 100%);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .header-left h1 {
+      font-size: 28px;
+      color: #1a1a1a;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .header-center {
+      flex: 1;
+      margin: 0 50px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 18px;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 25px;
+      font-size: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: #fafafa;
+      color: #333;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: #ff7722;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255, 119, 34, 0.1);
+    }
+
+    #user-area {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .header a {
+      color: #555;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .header a:hover {
+      color: #ff7722;
+    }
+
+    /* FLASH SALE */
+    .flash-sale {
+      background: linear-gradient(135deg, #ff7722 0%, #ff9d4a 50%, #ffb366 100%);
+      color: white;
+      padding: 28px 40px;
+      text-align: center;
+      margin: 24px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(255, 119, 34, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flash-sale::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .flash-sale h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+
+    .countdown {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown span {
+      display: inline-block;
+      background: rgba(0,0,0,0.15);
+      padding: 6px 12px;
+      margin: 0 6px;
+      border-radius: 8px;
+      min-width: 45px;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* FILTER & CONTROLS */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 24px 40px;
+      flex-wrap: wrap;
+    }
+
+    #filter {
+      padding: 11px 18px;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      background: white;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      color: #333;
+      font-weight: 500;
+    }
+
+    #filter:focus {
+      outline: none;
+      border-color: #ff7722;
+      box-shadow: 0 0 0 3px rgba(255, 119, 34, 0.1);
+    }
+
+    /* CAROUSEL */
+    .carousel-container {
+      position: relative;
+      max-width: 1400px;
+      margin: 32px auto;
+      padding: 0 40px;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+      background: #f0f0f0;
+      border-radius: 3px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: #d5d5d5;
+      border-radius: 3px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb:hover {
+      background: #ff7722;
+    }
+
+    .carousel-item {
+      min-width: 180px;
+      max-height: 70px;
+      background: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid #e8e8e8;
+      font-weight: 500;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .carousel-item:hover {
+      border-color: #ff7722;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.15);
+    }
+
+    .carousel-item.active {
+      background: linear-gradient(135deg, #ff7722, #ff9d4a);
+      color: white;
+      border-color: #ff7722;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.2);
+    }
+
+    /* PRODUCT GRID */
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+      padding: 40px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .product {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .product::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .product:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    .product:hover::before {
+      opacity: 1;
+    }
+
+    /* BADGE */
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #ff7722, #ff9d4a);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 10;
+      animation: bounce 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.3);
+    }
+
+    .badge.hot {
+      background: linear-gradient(135deg, #ff3333, #ff6666);
+      box-shadow: 0 4px 12px rgba(255, 51, 51, 0.3);
+    }
+
+    .badge.new {
+      background: linear-gradient(135deg, #00cc00, #33dd33);
+      box-shadow: 0 4px 12px rgba(0, 204, 0, 0.3);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .product img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      margin-bottom: 14px;
+      transition: transform 0.3s;
+    }
+
+    .product:hover img {
+      transform: scale(1.05);
+    }
+
+    .product h3 {
+      color: #1a1a1a;
+      font-size: 16px;
+      margin-bottom: 12px;
+      min-height: 42px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .original-price {
+      color: #999;
+      text-decoration: line-through;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .price {
+      color: #ff7722;
+      font-weight: 700;
+      font-size: 19px;
+    }
+
+    .discount-badge {
+      background: linear-gradient(135deg, #ff3333, #ff6666);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stock {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .stock.low {
+      color: #ff3333;
+      font-weight: 700;
+    }
+
+    /* STORAGE */
+    .storage {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .storage button {
+      background: #f5f5f5;
+      border: 1.5px solid #e0e0e0;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      color: #555;
+      font-weight: 600;
+    }
+
+    .storage button:hover {
+      border-color: #ff7722;
+      background: #fff9f5;
+      color: #ff7722;
+    }
+
+    .storage button.active {
+      background: linear-gradient(135deg, #ff7722, #ff9d4a);
+      color: white;
+      border-color: #ff7722;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.3);
+    }
+
+    /* BUTTONS */
+    button.add-cart {
+      background: linear-gradient(135deg, #ff7722, #ff9d4a);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.25);
+    }
+
+    button.add-cart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 119, 34, 0.35);
+    }
+
+    button.add-cart:active {
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 30px;
+      }
+
+      .header {
+        padding: 16px 30px;
+      }
+
+      .carousel-container {
+        padding: 0 30px;
+      }
+
+      .flash-sale {
+        margin: 20px 30px;
+        padding: 24px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 14px 20px;
+      }
+
+      .header-left h1 {
+        font-size: 24px;
+      }
+
+      .header-center {
+        width: 100%;
+        margin: 0;
+      }
+
+      .header-center input {
+        font-size: 16px;
+      }
+
+      #user-area {
+        width: 100%;
+        gap: 12px;
+      }
+
+      .flash-sale {
+        margin: 16px 20px;
+        padding: 20px;
+      }
+
+      .flash-sale h2 {
+        font-size: 26px;
+      }
+
+      .countdown {
+        font-size: 16px;
+      }
+
+      .countdown span {
+        padding: 4px 8px;
+        min-width: 35px;
+      }
+
+      .carousel-container {
+        padding: 0 20px;
+      }
+
+      .carousel-item {
+        min-width: 150px;
+      }
+
+      .controls {
+        padding: 16px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 12px 16px;
+      }
+
+      .header-left h1 {
+        font-size: 20px;
+      }
+
+      .product-list {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .product {
+        padding: 14px;
+      }
+
+      .flash-sale {
+        margin: 12px 16px;
+        padding: 16px;
+      }
+
+      .flash-sale h2 {
+        font-size: 22px;
+      }
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>🍎 Apple Store</h1>
+    </div>
+    
+    <div class="header-center">
+      <input 
+        type="text" 
+        class="search-box" 
+        placeholder="Tìm kiếm sản phẩm..." 
+        onkeyup="searchProduct()"
+      >
+    </div>
+
+    <div id="user-area">
+      <a href="contact.html">Liên hệ</a> |
+      <a href="login.html">Đăng nhập</a>
+      <a href="register.html">Đăng ký</a>
+    </div>
+
+    <div style="margin-left: 20px;">
+      <a href="cart.html" style="font-weight: bold; font-size: 18px;">🛒 (<span id="cart-count">0</span>)</a> 
+    </div>
+  </div>
+
+  <!-- FLASH SALE -->
+  <div class="flash-sale">
+    <h2>⚡ FLASH SALE</h2>
+    <div class="countdown" id="countdown">
+      Kết thúc trong: <span id="hours">23</span>:<span id="minutes">59</span>:<span id="seconds">59</span>
+    </div>
+  </div>
+
+  <!-- CAROUSEL CATEGORIES -->
+  <div class="carousel-container">
+    <div class="carousel" id="carousel">
+      <div class="carousel-item active" onclick="filterByCategory(this, 'ALL')">📱 Tất cả</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '11')">iPhone 11</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '12')">iPhone 12</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '13')">iPhone 13</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '14')">iPhone 14</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '15')">iPhone 15</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '16')">iPhone 16</div>
+      <div class="carousel-item" onclick="filterByCategory(this, '17')">iPhone 17</div>
+      <div class="carousel-item" onclick="filterByCategory(this, 'Air')">iPhone Air</div>
+    </div>
+  </div>
+
+  <!-- FILTER SELECTOR -->
+  <div class="controls">
+    <select id="filter" onchange="filterProduct()">
+      <option value="">ALL</option>
+
+      <option>iPhone 11</option>
+      <option>iPhone 11 pro</option>
+      <option>iPhone 11 promax</option>
+
+      <option>iPhone 12</option>
+      <option>iPhone 12 pro</option>
+      <option>iPhone 12 promax</option>
+
+      <option>iPhone 13</option>
+      <option>iPhone 13 pro</option>
+      <option>iPhone 13 promax</option>
+
+      <option>iPhone 14</option>
+      <option>iPhone 14 plus</option>
+      <option>iPhone 14 pro</option>
+      <option>iPhone 14 promax</option>
+
+      <option>iPhone 15</option>
+      <option>iPhone 15 plus</option>
+      <option>iPhone 15 pro</option>
+      <option>iPhone 15 promax</option>
+
+      <option>iPhone 16</option>
+      <option>iPhone 16 plus</option>
+      <option>iPhone 16 pro</option>
+      <option>iPhone 16 promax</option>
+
+      <option>iPhone 17</option>
+      <option>iPhone 17 Pro</option>
+      <option>iPhone 17 Pro Max</option>
+
+      <option>iPhone Air</option>
+    </select>
+  </div>
+
+  <!-- PRODUCT -->
+  <div class="product-list" id="product-list"></div>
+
+  <script>
+    // USER
+    const savedUser = localStorage.getItem("user");
+const role = localStorage.getItem("role");
+
+if(savedUser){
+  if(role === "admin"){
+    document.getElementById("user-area").innerHTML =
+      "<a href='contact.html'>Liên hệ</a> | Admin 😎 | <a href='admin.html'>Quản lý</a> | <a href='profile.html'>Hồ sơ</a> | <a href='#' onclick='logout()'>Đăng xuất</a>";
+  } else {
+    document.getElementById("user-area").innerHTML =
+      "<a href='contact.html'>Liên hệ</a> | Xin chào, " + savedUser +
+" | <a href='history.html'>Lịch sử</a> | <a href='profile.html'>Hồ sơ</a> | <a href='#' onclick='logout()'>Đăng xuất</a>";
+  }
+}
+
+function logout(){
+  localStorage.removeItem("user");
+  localStorage.removeItem("role");
+  window.location.href = "index.html";
+}
+
+
+   // DATA (có giá theo dung lượng + DISCOUNT)
+const defaultProducts = [
+
+  // iPhone 11
+  {id:1,name:"iPhone 11",
+    price:{128:3900000,256:4200000,512:4500000},
+    originalPrice:{128:4500000,256:4900000,512:5200000},
+    discount:13, badge:"Hot",
+    img:"images/11.png", stock:3},
+
+  {id:2,name:"iPhone 11 pro",
+    price:{128:4700000,256:5100000,512:5500000},
+    originalPrice:{128:5400000,256:5800000,512:6300000},
+    discount:13, badge:"Hot",
+    img:"images/11pro.png", stock:2},
+
+  {id:3,name:"iPhone 11 promax",
+    price:{128:5700000,256:6000000,512:6200000},
+    originalPrice:{128:6500000,256:6900000,512:7200000},
+    discount:12, badge:"",
+    img:"images/11prm.png", stock:1},
+
+  // iPhone 12
+  {id:4,name:"iPhone 12",
+    price:{128:5600000,256:5800000,512:6300000},
+    originalPrice:{128:6400000,256:6700000,512:7200000},
+    discount:13, badge:"Hot",
+    img:"images/12.png", stock:5},
+
+  {id:5,name:"iPhone 12 pro",
+    price:{128:6800000,256:7100000,512:7300000},
+    originalPrice:{128:7800000,256:8200000,512:8500000},
+    discount:13, badge:"",
+    img:"images/12pro.png", stock:5},
+
+  {id:6,name:"iPhone 12 promax",
+    price:{128:7900000,256:8200000,512:8500000},
+    originalPrice:{128:9000000,256:9400000,512:9800000},
+    discount:12, badge:"",
+    img:"images/12prm.png", stock:4},
+
+  // iPhone 13
+  {id:7,name:"iPhone 13",
+    price:{128:7000000,256:7500000,512:8300000},
+    originalPrice:{128:8000000,256:8600000,512:9500000},
+    discount:13, badge:"Hot",
+    img:"images/13.png", stock:6},
+
+  {id:8,name:"iPhone 13 pro",
+    price:{128:8100000,256:8600000,512:9200000},
+    originalPrice:{128:9300000,256:9900000,512:10600000},
+    discount:13, badge:"",
+    img:"images/13pro.png", stock:5},
+
+  {id:9,name:"iPhone 13 promax",
+    price:{128:10900000,256:11300000,512:11900000},
+    originalPrice:{128:12500000,256:13000000,512:13700000},
+    discount:13, badge:"",
+    img:"images/13prm.png", stock:4},
+
+  // iPhone 14
+  {id:10,name:"iPhone 14",
+    price:{128:9200000,256:9800000,512:10500000},
+    originalPrice:{128:10500000,256:11200000,512:12000000},
+    discount:12, badge:"Hot",
+    img:"images/14.png", stock:6},
+
+  {id:11,name:"iPhone 14 plus",
+    price:{128:10700000,256:11500000,512:12300000},
+    originalPrice:{128:12200000,256:13100000,512:14000000},
+    discount:12, badge:"",
+    img:"images/14plus.png", stock:5},
+
+  {id:12,name:"iPhone 14 pro",
+    price:{256:12500000,512:13300000,1024:14300000},
+    originalPrice:{256:14300000,512:15200000,1024:16400000},
+    discount:13, badge:"",
+    img:"images/14pro.png", stock:4},
+
+  {id:13,name:"iPhone 14 promax",
+    price:{256:13700000,512:14600000,1024:15800000},
+    originalPrice:{256:15700000,512:16700000,1024:18100000},
+    discount:12, badge:"",
+    img:"images/14prm.png", stock:3},
+
+  // iPhone 15
+  {id:14,name:"iPhone 15",
+    price:{128:15000000,256:16300000,512:17200000},
+    originalPrice:{128:17100000,256:18600000,512:19600000},
+    discount:12, badge:"",
+    img:"images/15.png", stock:6},
+
+  {id:15,name:"iPhone 15 plus",
+    price:{128:16000000,256:17900000,512:18500000},
+    originalPrice:{128:18200000,256:20400000,512:21100000},
+    discount:12, badge:"",
+    img:"images/15plus.png", stock:5},
+
+  {id:16,name:"iPhone 15 pro",
+    price:{256:16400000,512:17200000,1024:18500000},
+    originalPrice:{256:18700000,512:19700000,1024:21100000},
+    discount:12, badge:"",
+    img:"images/15pro.png", stock:4},
+
+  {id:17,name:"iPhone 15 promax",
+    price:{256:18000000,512:18900000,1024:20200000},
+    originalPrice:{256:20500000,512:21500000,1024:23000000},
+    discount:12, badge:"",
+    img:"images/15prm.png", stock:3},
+
+  // iPhone 16
+  {id:18,name:"iPhone 16",
+    price:{128:18600000,256:19500000,512:20900000},
+    originalPrice:{128:21000000,256:22100000,512:23800000},
+    discount:11, badge:"New",
+    img:"images/16.png", stock:6},
+
+  {id:19,name:"iPhone 16 plus",
+    price:{128:21400000,256:22700000,512:23000000},
+    originalPrice:{128:24200000,256:25700000,512:26100000},
+    discount:12, badge:"",
+    img:"images/16plus.png", stock:5},
+
+  {id:20,name:"iPhone 16 pro",
+    price:{256:29000000,512:30000000,1024:31200000},
+    originalPrice:{256:32900000,512:34100000,1024:35500000},
+    discount:12, badge:"New",
+    img:"images/16pro.png", stock:4},
+
+  {id:21,name:"iPhone 16 promax",
+    price:{256:31000000,512:32000000,1024:33300000},
+    originalPrice:{256:35200000,512:36400000,1024:37900000},
+    discount:12, badge:"",
+    img:"images/16prm.png", stock:3},
+
+  // iPhone 17
+  {id:22,name:"iPhone 17",
+    price:{128:32000000,256:33000000,512:34000000},
+    originalPrice:{128:35900000,256:37000000,512:38100000},
+    discount:11, badge:"New",
+    img:"images/17.png", stock:6},
+
+  {id:23,name:"iPhone 17 Pro",
+    price:{256:34000000,512:35000000,1024:36300000},
+    originalPrice:{256:38100000,512:39200000,1024:40800000},
+    discount:11, badge:"New",
+    img:"images/17pr.png", stock:4},
+
+  {id:24,name:"iPhone 17 Pro Max",
+    price:{256:36000000,512:37000000,1024:38300000},
+    originalPrice:{256:40300000,512:41500000,1024:43400000},
+    discount:11, badge:"New",
+    img:"images/17prm.png", stock:3},
+
+  // Air
+  {id:25,name:"iPhone Air",
+    price:{128:28000000,256:29000000,512:30000000},
+    originalPrice:{128:31500000,256:32700000,512:33800000},
+    discount:11, badge:"New",
+    img:"images/Air.png", stock:2}
+];
+
+// Load products from localStorage or use defaults
+let products = [];
+try {
+  const savedProducts = localStorage.getItem("products");
+  if (savedProducts) {
+    products = JSON.parse(savedProducts);
+  }
+  // If no products in localStorage, use defaults
+  if (!Array.isArray(products) || products.length === 0) {
+    products = defaultProducts;
+  }
+} catch(e) {
+  console.error("Failed to load products from localStorage", e);
+  products = defaultProducts;
+}
+
+    // Load cart with safeguard
+    let cart = [];
+    try {
+      const savedCart = localStorage.getItem("cart");
+      if (savedCart) {
+        cart = JSON.parse(savedCart);
+        if (!Array.isArray(cart)) {
+          cart = [];
+        }
+      }
+    } catch(e) {
+      console.error("Failed to load cart", e);
+      cart = [];
+    }
+    
+    document.getElementById("cart-count").innerText = cart.length;
+
+    // Helper function to get storage options for a product
+    function getStorageOptions(product) {
+      // Dynamically get storage options from product's price keys
+      const storageKeys = Object.keys(product.price).map(k => parseInt(k)).sort((a,b) => a-b);
+      const labels = {128: '128GB', 256: '256GB', 512: '512GB', 1024: '1TB'};
+      return storageKeys.map(key => ({key, label: labels[key] || key + 'GB'}));
+    }
+
+    // Helper function to get default storage key for price display
+    function getDefaultStorageKey(product) {
+      const storageKeys = Object.keys(product.price).map(k => parseInt(k)).sort((a,b) => a-b);
+      return storageKeys.length > 0 ? storageKeys[0] : 128;
+    }
+
+    const productList = document.getElementById("product-list");
+
+    function renderProduct(list){
+      productList.innerHTML = "";
+      list.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "product";
+
+        const badgeHTML = p.badge ? `<div class="badge ${p.badge.toLowerCase()}">${p.badge}</div>` : '';
+        
+        const stockClass = p.stock <= 1 ? 'low' : '';
+        const defaultKey = getDefaultStorageKey(p);
+        const storageOptions = getStorageOptions(p);
+        const storageButtons = storageOptions.map((opt, idx) => {
+          const isActive = idx === 0 ? 'active' : '';
+          return `<button class="${isActive}" onclick="selectStorage(this, ${p.id}, ${opt.key})">${opt.label}</button>`;
+        }).join('');
+        p.selectedStorage = defaultKey;
+
+        div.innerHTML = `
+  ${badgeHTML}
+  <div style="position: relative;">
+    <img src="${p.img}">
+  </div>
+
+  <h3>${p.name}</h3>
+
+  <div class="price-section">
+    <span class="original-price">${p.originalPrice[defaultKey].toLocaleString()} VND</span>
+    <span class="price" id="price-${p.id}">${p.price[defaultKey].toLocaleString()} VND</span>
+    <span class="discount-badge">-${p.discount}%</span>
+  </div>
+
+  <p class="stock ${stockClass}" id="stock-${p.id}">
+    ${p.stock > 0 ? `Còn ${p.stock} sản phẩm` : '❌ Hết hàng'}
+  </p>
+
+  <div class="storage">
+    ${storageButtons}
+  </div>
+
+  <button class="add-cart" onclick="addToCart(${p.id})">🛒 Mua ngay</button>
+`;
+
+        productList.appendChild(div);
+      });
+    }
+
+    // FILTER
+    function filterProduct(){
+  const value = document.getElementById("filter").value;
+
+  if(value === "" || value === "ALL"){
+    renderProduct(products);
+  } else {
+    const filtered = products.filter(p => p.name === value);
+    renderProduct(filtered);
+  }
+}
+
+    // FILTER BY CATEGORY (CAROUSEL)
+    function filterByCategory(element, category) {
+      const items = document.querySelectorAll('.carousel-item');
+      items.forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+
+      if(category === "ALL") {
+        renderProduct(products);
+      } else {
+        const filtered = products.filter(p => p.name.includes(category));
+        renderProduct(filtered);
+      }
+    }
+
+    // COUNTDOWN TIMER
+    function updateCountdown() {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setHours(24, 0, 0, 0);
+
+      const diff = tomorrow - now;
+      
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // Update countdown every second
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+   // CART
+function addToCart(id){
+  const product = products.find(p => p.id === id);
+
+  if(product.stock <= 0){
+    alert("❌ Hết hàng rồi!");
+    return;
+  }
+
+  product.stock--;
+
+  const defaultStorage = getDefaultStorageKey(product);
+  const selectedStorage = product.selectedStorage || defaultStorage;
+
+  const item = {
+    id: product.id,
+    name: product.name,
+    price: product.price,
+    originalPrice: product.originalPrice,
+    discount: product.discount,
+    img: product.img,
+    storage: selectedStorage,
+    quantity: 1
+  };
+
+  // Ensure cart array exists
+  if(!Array.isArray(cart)) {
+    cart = [];
+  }
+
+  cart.push(item);
+
+  // Verify data before saving
+  try {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    // Verify it was saved
+    const saved = JSON.parse(localStorage.getItem("cart"));
+    if(saved.length !== cart.length) {
+      console.warn("Cart data mismatch after save");
+    }
+  } catch(e) {
+    console.error("Failed to save cart", e);
+    alert("⚠️ Không thể lưu giỏ hàng. Vui lòng thử lại.");
+    return;
+  }
+
+  document.getElementById("cart-count").innerText = cart.length;
+
+  // Update stock display
+  const stockElement = document.getElementById(`stock-${id}`);
+  if(stockElement) {
+    if(product.stock > 0) {
+      stockElement.textContent = `Còn ${product.stock} sản phẩm`;
+      stockElement.classList.remove('low');
+    } else {
+      stockElement.textContent = '❌ Hết hàng';
+      stockElement.classList.add('low');
+    }
+  }
+
+  alert("✅ Đã thêm vào giỏ hàng!");
+}
+
+renderProduct(products);
+
+function searchProduct(){
+  const keyword = document.querySelector(".search-box").value.toLowerCase();
+
+  if(keyword === "") {
+    renderProduct(products);
+    return;
+  }
+
+  const filtered = products.filter(p => 
+    p.name.toLowerCase().includes(keyword)
+  );
+
+  renderProduct(filtered);
+}
+
+function selectStorage(el, productId, storage){
+  const buttons = el.parentElement.querySelectorAll("button");
+  buttons.forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+
+  const product = products.find(p => p.id === productId);
+
+  const price = product.price[storage];
+  const originalPrice = product.originalPrice[storage];
+
+  const priceSection = el.closest(".product").querySelector(".price-section");
+  priceSection.innerHTML = `
+    <span class="original-price">${originalPrice.toLocaleString()} VND</span>
+    <span class="price">${price.toLocaleString()} VND</span>
+    <span class="discount-badge">-${product.discount}%</span>
+  `;
+
+  product.selectedStorage = storage;
+}
+
+
+
+  </script>
+
+</body>
+</html>

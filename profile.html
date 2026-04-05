@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Hồ sơ người dùng</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f2ed 0%, #faf8f3 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: rgba(255, 119, 34, 0.1);
+      color: #ff7722;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 119, 34, 0.2);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 119, 34, 0.2);
+      transform: translateX(-4px);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #ff7722 0%, #ffb366 100%);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 12px 32px rgba(255, 119, 34, 0.2);
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .profile-wrapper {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 40px;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #ff7722 0%, #ffb366 100%);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.2);
+    }
+
+    .profile-header h1 {
+      color: #333;
+      margin-bottom: 5px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .profile-header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .profile-section {
+      margin-bottom: 30px;
+    }
+
+    .profile-section h2 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ff7722;
+      font-weight: 700;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-item label {
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .info-item span {
+      color: #333;
+      font-size: 16px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+
+    .info-item input {
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: 0.3s;
+      display: none;
+    }
+
+    .info-item input:focus {
+      outline: none;
+      border-color: #ff7722;
+      box-shadow: 0 0 0 3px rgba(255, 119, 34, 0.1);
+    }
+
+    .info-item.edit-mode input {
+      display: block;
+    }
+
+    .info-item.edit-mode span {
+      display: none;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-edit {
+      background: linear-gradient(135deg, #ff7722 0%, #ffb366 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.3);
+    }
+
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 119, 34, 0.4);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #00aa55 0%, #00dd77 100%);
+      color: white;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0, 170, 85, 0.3);
+    }
+
+    .btn-save.show {
+      display: inline-block;
+    }
+
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 170, 85, 0.4);
+    }
+
+    .btn-cancel {
+      background: #ccc;
+      color: #333;
+      display: none;
+    }
+
+    .btn-cancel.show {
+      display: inline-block;
+    }
+
+    .btn-cancel:hover {
+      background: #999;
+      transform: translateY(-2px);
+    }
+
+    .btn-logout {
+      background: linear-gradient(135deg, #ee3322 0%, #ff5533 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(238, 51, 34, 0.3);
+    }
+
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(238, 51, 34, 0.4);
+    }
+
+    .order-list {
+      list-style: none;
+    }
+
+    .order-item {
+      background: #f9f9f9;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border-left: 4px solid #ff7722;
+    }
+
+    .order-item strong {
+      color: #333;
+    }
+
+    .order-item span {
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        padding: 30px 20px;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .profile-wrapper {
+        padding: 24px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="back-btn" onclick="window.location.href='index.html'">← Quay lại</button>
+
+    <div class="header">
+      <h1>Hồ sơ của tôi</h1>
+      <p>Xem và quản lý thông tin tài khoản</p>
+    </div>
+
+    <div class="profile-wrapper">
+      <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+        <h1 id="display-username">Người dùng</h1>
+        <p>Xem và cập nhật thông tin cá nhân của bạn</p>
+      </div>
+
+      <!-- THÔNG TIN CÁ NHÂN -->
+      <div class="profile-section">
+        <h2>📋 Thông tin cá nhân</h2>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Tên đăng nhập</label>
+            <span id="username-display"></span>
+            <input type="text" id="username-input">
+          </div>
+
+          <div class="info-item">
+            <label>Email</label>
+            <span id="email-display">Chưa cập nhật</span>
+            <input type="email" id="email-input">
+          </div>
+
+          <div class="info-item">
+            <label>Số điện thoại</label>
+            <span id="phone-display">Chưa cập nhật</span>
+            <input type="tel" id="phone-input">
+          </div>
+
+          <div class="info-item">
+            <label>Địa chỉ</label>
+            <span id="address-display">Chưa cập nhật</span>
+            <input type="text" id="address-input">
+          </div>
+
+          <div class="info-item">
+            <label>Thành phố</label>
+            <span id="city-display">Chưa cập nhật</span>
+            <input type="text" id="city-input">
+          </div>
+
+          <div class="info-item">
+            <label>Ngày sinh</label>
+            <span id="dob-display">Chưa cập nhật</span>
+            <input type="date" id="dob-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢO MẬT -->
+      <div class="profile-section">
+        <h2>🔐 Bảo mật</h2>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Mật khẩu hiện tại</label>
+            <input type="password" id="current-password" placeholder="Nhập mật khẩu hiện tại">
+          </div>
+
+          <div class="info-item">
+            <label>Mật khẩu mới</label>
+            <input type="password" id="new-password" placeholder="Nhập mật khẩu mới">
+          </div>
+
+          <div class="info-item">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" id="confirm-password" placeholder="Xác nhận mật khẩu mới">
+          </div>
+        </div>
+      </div>
+
+      <!-- LỊCH SỬ ĐƠN HÀNG -->
+      <div class="profile-section">
+        <h2>📦 Đơn hàng gần đây</h2>
+        <ul class="order-list" id="order-list">
+          <li class="order-item">Bạn chưa có đơn hàng nào</li>
+        </ul>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="btn-group">
+        <button class="btn btn-edit" id="edit-btn" onclick="toggleEditMode()">✏️ Chỉnh sửa</button>
+        <button class="btn btn-save" id="save-btn" onclick="saveProfile()">💾 Lưu</button>
+        <button class="btn btn-cancel" id="cancel-btn" onclick="cancelEdit()">❌ Hủy</button>
+        <button class="btn btn-logout" onclick="logout()">🚪 Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load user data
+    function loadProfile() {
+      const username = localStorage.getItem('user');
+      
+      if (!username) {
+        alert('Vui lòng đăng nhập!');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      document.getElementById('display-username').textContent = username;
+      document.getElementById('username-display').textContent = username;
+      document.getElementById('username-input').value = username;
+
+      // Load profile data from localStorage
+      const profile = JSON.parse(localStorage.getItem('profile-' + username)) || {};
+      
+      document.getElementById('email-display').textContent = profile.email || 'Chưa cập nhật';
+      document.getElementById('email-input').value = profile.email || '';
+
+      document.getElementById('phone-display').textContent = profile.phone || 'Chưa cập nhật';
+      document.getElementById('phone-input').value = profile.phone || '';
+
+      document.getElementById('address-display').textContent = profile.address || 'Chưa cập nhật';
+      document.getElementById('address-input').value = profile.address || '';
+
+      document.getElementById('city-display').textContent = profile.city || 'Chưa cập nhật';
+      document.getElementById('city-input').value = profile.city || '';
+
+      document.getElementById('dob-display').textContent = profile.dob || 'Chưa cập nhật';
+      document.getElementById('dob-input').value = profile.dob || '';
+
+      // Load orders
+      loadOrders();
+    }
+
+    function loadOrders() {
+      const username = localStorage.getItem('user');
+      const orders = JSON.parse(localStorage.getItem('orders-' + username)) || [];
+
+      const orderList = document.getElementById('order-list');
+      
+      if (orders.length === 0) {
+        orderList.innerHTML = '<li class="order-item">Bạn chưa có đơn hàng nào</li>';
+        return;
+      }
+
+      orderList.innerHTML = '';
+      orders.forEach((order, index) => {
+        const li = document.createElement('li');
+        li.className = 'order-item';
+        li.innerHTML = `
+          <strong>Đơn hàng #${index + 1}</strong> - ${order.total} ${order.currency || 'VND'}<br>
+          <span>Ngày: ${order.date}</span><br>
+          <span>Trạng thái: ${order.status}</span>
+        `;
+        orderList.appendChild(li);
+      });
+    }
+
+    function toggleEditMode() {
+      const items = document.querySelectorAll('.info-item');
+      items.forEach(item => item.classList.toggle('edit-mode'));
+
+      document.getElementById('edit-btn').style.display = 'none';
+      document.getElementById('save-btn').classList.add('show');
+      document.getElementById('cancel-btn').classList.add('show');
+    }
+
+    function saveProfile() {
+      const username = localStorage.getItem('user');
+      const profile = {
+        email: document.getElementById('email-input').value,
+        phone: document.getElementById('phone-input').value,
+        address: document.getElementById('address-input').value,
+        city: document.getElementById('city-input').value,
+        dob: document.getElementById('dob-input').value
+      };
+
+      localStorage.setItem('profile-' + username, JSON.stringify(profile));
+
+      // Validate and change password if provided
+      const oldPass = document.getElementById('current-password').value;
+      const newPass = document.getElementById('new-password').value;
+      const confirmPass = document.getElementById('confirm-password').value;
+
+      if (oldPass || newPass || confirmPass) {
+        const account = JSON.parse(localStorage.getItem('account'));
+        
+        if (oldPass !== account.password) {
+          alert('❌ Mật khẩu hiện tại không đúng!');
+          return;
+        }
+
+        if (newPass !== confirmPass) {
+          alert('❌ Mật khẩu mới không khớp!');
+          return;
+        }
+
+        if (newPass.length < 6) {
+          alert('❌ Mật khẩu mới phải ít nhất 6 ký tự!');
+          return;
+        }
+
+        account.password = newPass;
+        localStorage.setItem('account', JSON.stringify(account));
+
+        document.getElementById('current-password').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
+
+        alert('✅ Đổi mật khẩu thành công!');
+      } else {
+        alert('✅ Lưu thông tin thành công!');
+      }
+
+      cancelEdit();
+      loadProfile();
+    }
+
+    function cancelEdit() {
+      const items = document.querySelectorAll('.info-item');
+      items.forEach(item => item.classList.remove('edit-mode'));
+
+      document.getElementById('edit-btn').style.display = 'inline-block';
+      document.getElementById('save-btn').classList.remove('show');
+      document.getElementById('cancel-btn').classList.remove('show');
+
+      loadProfile();
+    }
+
+    function logout() {
+      localStorage.removeItem('user');
+      localStorage.removeItem('role');
+      alert('Bạn đã đăng xuất!');
+      window.location.href = 'login.html';
+    }
+
+    // Initialize
+    loadProfile();
+  </script>
+
+</body>
+</html>

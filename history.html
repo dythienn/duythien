@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lịch sử mua hàng</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f2ed 0%, #faf8f3 100%);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff7722 0%, #ff9d4a 100%);
+      color: white;
+      padding: 36px 24px 28px 24px;
+      border-radius: 20px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 24px rgba(255, 119, 34, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .btn-back {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1.5px solid white;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 14px;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-back:hover {
+      background: white;
+      color: #ff7722;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.92;
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-filter {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 11px 22px;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: white;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ff7722, #ff9d4a);
+      color: white;
+      border-color: #ff7722;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.25);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      border-color: #ff7722;
+      box-shadow: 0 4px 12px rgba(255, 119, 34, 0.15);
+    }
+
+    .status-section {
+      margin-bottom: 36px;
+    }
+
+    .status-header {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid #ff7722;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #1a1a1a;
+    }
+
+    .status-pending .status-header { border-bottom-color: #ffaa00; }
+    .status-shipping .status-header { border-bottom-color: #0066cc; }
+    .status-done .status-header { border-bottom-color: #00cc00; }
+
+    .orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .order-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-left: 5px solid #ff7722;
+      border: 1px solid rgba(0,0,0,0.04);
+      border-left: 5px solid #ff7722;
+    }
+
+    .order-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    .status-pending .order-card { border-left-color: #ffaa00; }
+    .status-shipping .order-card { border-left-color: #0066cc; }
+    .status-done .order-card { border-left-color: #00cc00; }
+
+    .order-header {
+      padding: 18px;
+      background: #fafafa;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .order-id {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .order-status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .status-pending .order-status { 
+      background: linear-gradient(135deg, #ffaa00, #ffb833);
+      box-shadow: 0 2px 8px rgba(255, 170, 0, 0.2);
+    }
+    .status-shipping .order-status { 
+      background: linear-gradient(135deg, #0066cc, #3399ff);
+      box-shadow: 0 2px 8px rgba(0, 102, 204, 0.2);
+    }
+    .status-done .order-status { 
+      background: linear-gradient(135deg, #00cc00, #33dd33);
+      box-shadow: 0 2px 8px rgba(0, 204, 0, 0.2);
+    }
+
+    .order-date {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .order-items {
+      padding: 18px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .order-items::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .order-items::-webkit-scrollbar-track {
+      background: #f5f5f5;
+    }
+
+    .order-items::-webkit-scrollbar-thumb {
+      background: #d5d5d5;
+      border-radius: 3px;
+    }
+
+    .order-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #efefef;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .order-item img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      background: white;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid #f0f0f0;
+    }
+
+    .item-details {
+      flex: 1;
+      text-align: left;
+    }
+
+    .item-details h4 {
+      color: #1a1a1a;
+      font-size: 14px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .item-details p {
+      color: #999;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .item-price {
+      color: #ff7722;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .order-footer {
+      padding: 18px;
+      background: #fafafa;
+      border-top: 1px solid #efefef;
+    }
+
+    .order-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .order-info-label {
+      color: #aaa;
+      font-weight: 500;
+    }
+
+    .order-info-value {
+      color: #1a1a1a;
+      font-weight: 700;
+    }
+
+    .order-total {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ff7722;
+      padding-top: 12px;
+      border-top: 1px solid #efefef;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .customer-info {
+      font-size: 12px;
+      color: #777;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      border-left: 3px solid #ff7722;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 70px 20px;
+      color: #bbb;
+    }
+
+    .empty-state-icon {
+      font-size: 56px;
+      margin-bottom: 18px;
+      opacity: 0.6;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .empty-state a {
+      color: #ff7722;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .empty-state a:hover {
+      color: #ff8844;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1024px) {
+      .orders-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      }
+
+      body {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .orders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-filter {
+        flex-direction: column;
+      }
+
+      .filter-btn {
+        width: 100%;
+      }
+
+      header {
+        padding: 28px 20px 20px 20px;
+      }
+
+      header h1 {
+        font-size: 24px;
+      }
+
+      .btn-back {
+        left: 16px;
+        top: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 14px;
+      }
+
+      header {
+        padding: 20px 16px 16px 16px;
+        margin-bottom: 20px;
+      }
+
+      header h1 {
+        font-size: 20px;
+      }
+
+      .order-card {
+        border-radius: 14px;
+      }
+
+      .order-header,
+      .order-items,
+      .order-footer {
+        padding: 14px;
+      }
+
+      .order-item img {
+        width: 60px;
+        height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <button class="btn-back" onclick="window.location.href='index.html'">← Quay lại</button>
+      <h1>📋 Lịch sử mua hàng</h1>
+      <p>Theo dõi trạng thái đơn hàng của bạn</p>
+      <div style="position: absolute; top: 20px; right: 40px; display: flex; gap: 20px; font-size: 14px;">
+        <a href="contact.html" style="color: white; text-decoration: none; font-weight: 600;">Liên hệ</a>
+        <a href="profile.html" style="color: white; text-decoration: none; font-weight: 600;">Hồ sơ</a>
+        <a href="index.html" style="color: white; text-decoration: none; font-weight: 600;" onclick="logout(); return false;">Đăng xuất</a>
+      </div>
+    </header>
+
+    <div class="status-filter">
+      <button class="filter-btn active" onclick="filterStatus('all')">📦 Tất cả</button>
+      <button class="filter-btn" onclick="filterStatus('pending')">⏳ Chờ lấy hàng</button>
+      <button class="filter-btn" onclick="filterStatus('shipping')">🚚 Đang giao</button>
+      <button class="filter-btn" onclick="filterStatus('done')">✅ Hoàn thành</button>
+    </div>
+
+    <div id="status-completed"></div>
+    <div id="status-shipping"></div>
+    <div id="status-pending"></div>
+  </div>
+
+  <script>
+    const currentUser = localStorage.getItem("user");
+    // Read from the main orders list (same as admin page uses)
+    let allOrders = JSON.parse(localStorage.getItem("orders")) || [];
+    // Filter orders for current user only
+    allOrders = allOrders.filter(o => o.user === currentUser);
+
+    // Sắp xếp theo ngày mới nhất
+    allOrders.sort((a, b) => b.id - a.id);
+
+    function getStorageLabel(key) {
+      if (key === 1024) return "1TB";
+      if (key === 256) return "256GB";
+      if (key === 512) return "512GB";
+      if (key === 128) return "128GB";
+      return key + "GB";
+    }
+
+    function getStatusText(status) {
+      if(status === "pending") return "⏳ Chờ lấy hàng";
+      if(status === "shipping") return "🚚 Đang giao";
+      if(status === "done") return "✅ Hoàn thành";
+    }
+
+    function getStatusClass(status) {
+      return "status-" + status;
+    }
+
+    function renderOrders() {
+      const groupedByStatus = {
+        done: [],
+        shipping: [],
+        pending: []
+      };
+
+      allOrders.forEach(o => {
+        const status = o.status || "pending";
+        if (!groupedByStatus[status]) {
+          groupedByStatus[status] = [];
+        }
+        groupedByStatus[status].push(o);
+      });
+
+      // Hoàn thành (done)
+      renderStatusSection("status-completed", groupedByStatus.done, "done", "✅ Đơn hàng hoàn thành");
+
+      // Đang giao (shipping)
+      renderStatusSection("status-shipping", groupedByStatus.shipping, "shipping", "🚚 Đang giao hàng");
+
+      // Chờ lấy hàng (pending)
+      renderStatusSection("status-pending", groupedByStatus.pending, "pending", "⏳ Chờ lấy hàng");
+    }
+
+    function renderStatusSection(elementId, orders, status, title) {
+      const element = document.getElementById(elementId);
+
+      if (orders.length === 0) {
+        element.innerHTML = "";
+        return;
+      }
+
+      let html = `<div class="status-section ${getStatusClass(status)}">
+        <div class="status-header">${title}</div>
+        <div class="orders-grid">`;
+
+      orders.forEach(o => {
+        const total = o.total || calculateTotal(o.items);
+        const itemsCount = o.items.length;
+
+        let itemsHTML = "";
+        o.items.forEach(item => {
+          const storageKey = item.storage || 128;
+          const price = typeof item.price === 'object' ? 
+            (item.price[storageKey] || Object.values(item.price)[0]) : 
+            item.price;
+          const storageLabel = getStorageLabel(storageKey);
+
+          itemsHTML += `
+            <div class="order-item">
+              <img src="${item.img}" alt="${item.name}">
+              <div class="item-details">
+                <h4>${item.name}</h4>
+                <p>Dung lượng: ${storageLabel}</p>
+                <div class="item-price">${price.toLocaleString()} VND</div>
+              </div>
+            </div>
+          `;
+        });
+
+        html += `
+          <div class="order-card">
+            <div class="order-header">
+              <div class="order-id">Mã đơn: #${o.id}</div>
+              <span class="order-status">${getStatusText(o.status)}</span>
+              <div class="order-date">${o.date || new Date(o.id).toLocaleString('vi-VN')}</div>
+            </div>
+            <div class="order-items">
+              ${itemsHTML}
+            </div>
+            <div class="order-footer">
+              <div class="customer-info">
+                <strong>Giao đến:</strong> ${o.customer?.name || 'N/A'} - ${o.customer?.phone || 'N/A'}<br>
+                <strong>Địa chỉ:</strong> ${o.customer?.address || 'N/A'}
+              </div>
+              <div class="order-info">
+                <span class="order-info-label">Số sản phẩm:</span>
+                <span class="order-info-value">${itemsCount}</span>
+              </div>
+              <div class="order-total">
+                <span>Tổng cộng:</span>
+                <span>${total.toLocaleString()} VND</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      html += `</div></div>`;
+      element.innerHTML = html;
+    }
+
+    function calculateTotal(items) {
+      let total = 0;
+      items.forEach(item => {
+        const price = typeof item.price === 'object' ? 
+          Object.values(item.price)[0] : 
+          item.price;
+        total += price;
+      });
+      return total;
+    }
+
+    function filterStatus(status) {
+      // Update button active state
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Show/hide sections
+      document.getElementById("status-completed").style.display = 
+        (status === 'all' || status === 'done') ? 'block' : 'none';
+      document.getElementById("status-shipping").style.display = 
+        (status === 'all' || status === 'shipping') ? 'block' : 'none';
+      document.getElementById("status-pending").style.display = 
+        (status === 'all' || status === 'pending') ? 'block' : 'none';
+    }
+
+    // Check if user is logged in
+    if (!currentUser) {
+      const container = document.querySelector('.container');
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">🔐</div>
+          <p>Vui lòng <a href="login.html">đăng nhập</a> để xem lịch sử mua hàng</p>
+        </div>
+      `;
+    } else if (allOrders.length === 0) {
+      const container = document.querySelector('.container');
+      container.innerHTML += `
+        <div class="empty-state">
+          <div class="empty-state-icon">🛍️</div>
+          <p>Bạn chưa có đơn hàng nào</p>
+          <p><a href="index.html">← Quay lại cửa hàng</a></p>
+        </div>
+      `;
+    } else {
+      renderOrders();
+    }
+  </script>
+
+</body>
+</html> 

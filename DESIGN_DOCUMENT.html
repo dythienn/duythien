@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Design Document - Apple Store Project</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff6600;
+      text-align: center;
+      margin: 30px 0;
+      font-size: 36px;
+    }
+
+    h2 {
+      color: #333;
+      border-bottom: 3px solid #ff6600;
+      padding-bottom: 10px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      color: #666;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    table th, table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    table th {
+      background: #ff6600;
+      color: white;
+      font-weight: bold;
+    }
+
+    table tr:hover {
+      background: #f9f9f9;
+    }
+
+    ul {
+      margin-left: 30px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .requirement {
+      background: #f0f0f0;
+      padding: 15px;
+      margin: 10px 0;
+      border-left: 4px solid #ff6600;
+      border-radius: 5px;
+    }
+
+    .diagram {
+      background: white;
+      border: 2px solid #ddd;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .code-block {
+      background: #f5f5f5;
+      border-left: 4px solid #ff6600;
+      padding: 15px;
+      margin: 15px 0;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+    }
+
+    .success {
+      color: #00cc00;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #ffaa00;
+      font-weight: bold;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin: 0 5px;
+    }
+
+    .status-completed {
+      background: #00cc00;
+      color: white;
+    }
+
+    .status-inprogress {
+      background: #ffaa00;
+      color: white;
+    }
+
+    .status-notstarted {
+      background: #ccc;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📱 DESIGN DOCUMENT - APPLE STORE PROJECT</h1>
+
+<!-- PROJECT OVERVIEW -->
+<div class="section">
+  <h2>1. PROJECT OVERVIEW</h2>
+
+  <h3>Tên dự án:</h3>
+  <p><strong>Apple Store</strong> - Một trang web bán hàng điện tử chuyên bán các sản phẩm Apple</p>
+
+  <h3>Mục tiêu:</h3>
+  <ul>
+    <li>Tạo một nền tảng bán hàng trực tuyến chuyên nghiệp cho các sản phẩm Apple</li>
+    <li>Cung cấp trải nghiệm mua sắm dễ dàng, an toàn và nhanh chóng cho người dùng</li>
+    <li>Quản lý sản phẩm, đơn hàng và khách hàng hiệu quả</li>
+    <li>Tích hợp các tính năng hiện đại như Flash Sale, Filter sản phẩm, Giỏ hàng</li>
+  </ul>
+
+  <h3>Phạm vi dự án:</h3>
+  <p>Website gồm các trang chính:</p>
+  <ul>
+    <li>✅ Home page (Trang chủ với Flash Sale, Carousel, Filter)</li>
+    <li>✅ Product page (Chi tiết sản phẩm)</li>
+    <li>✅ Contact page (Liên hệ, form validation)</li>
+    <li>✅ Login page (Form validation)</li>
+    <li>✅ Register page (Form validation, password strength)</li>
+    <li>✅ Profile page (Xem & chỉnh sửa thông tin)</li>
+    <li>✅ Cart page (Giỏ hàng)</li>
+    <li>✅ Admin page (Quản lý)</li>
+  </ul>
+</div>
+
+<!-- FUNCTIONAL REQUIREMENTS -->
+<div class="section">
+  <h2>2. FUNCTIONAL REQUIREMENTS (Yêu cầu chức năng)</h2>
+
+  <h3>FR1: Home Page</h3>
+  <div class="requirement">
+    <ul>
+      <li>Hiển thị Flash Sale với countdown timer</li>
+      <li>Carousel category (iPhone 11-17, Air)</li>
+      <li>Grid sản phẩm với filter</li>
+      <li>Hiển thị giá gốc, giá sale, % giảm</li>
+      <li>Badge (Hot, New, Limited)</li>
+      <li>Search box tìm kiếm sản phẩm</li>
+      <li>Stock indicator (Còn X sản phẩm)</li>
+    </ul>
+  </div>
+
+  <h3>FR2: Product Management</h3>
+  <div class="requirement">
+    <ul>
+      <li>Các sản phẩm: iPhone 11-17, iPhone Air</li>
+      <li>Mỗi sản phẩm có 3 storage: 128GB, 256GB, 512GB</li>
+      <li>Giá khác nhau theo dung lượng</li>
+      <li>Discount khác nhau (11-13%)</li>
+      <li>Stock management</li>
+    </ul>
+  </div>
+
+  <h3>FR3: User Authentication</h3>
+  <div class="requirement">
+    <ul>
+      <li><strong>Login:</strong> Xác thực tên đăng nhập & mật khẩu</li>
+      <li><strong>Register:</strong> Tạo tài khoản mới với validation</li>
+      <li><strong>Admin Account:</strong> thien/123789</li>
+      <li><strong>Form Validation:</strong> Username, Password, Email, Phone</li>
+      <li>Password strength indicator</li>
+    </ul>
+  </div>
+
+  <h3>FR4: Contact Page</h3>
+  <div class="requirement">
+    <ul>
+      <li>Form gửi tin nhắn với validation</li>
+      <li>Fields: Họ tên, Email, SĐT, Chủ đề, Nội dung</li>
+      <li>Email validation (RFC compliant)</li>
+      <li>Phone validation (format VN)</li>
+      <li>Lưu tin nhắn vào localStorage</li>
+    </ul>
+  </div>
+
+  <h3>FR5: Profile Page</h3>
+  <div class="requirement">
+    <ul>
+      <li>Xem thông tin người dùng</li>
+      <li>Chỉnh sửa thông tin (Email, SĐT, Địa chỉ, Thành phố, Ngày sinh)</li>
+      <li>Đổi mật khẩu</li>
+      <li>Xem lịch sử đơn hàng</li>
+      <li>Logout</li>
+    </ul>
+  </div>
+
+  <h3>FR6: Shopping Cart</h3>
+  <div class="requirement">
+    <ul>
+      <li>Thêm sản phẩm vào giỏ</li>
+      <li>Xóa sản phẩm khỏi giỏ</li>
+      <li>Thay đổi số lượng</li>
+      <li>Tính tổng tiền</li>
+      <li>Checkout & tạo đơn hàng</li>
+    </ul>
+  </div>
+</div>
+
+<!-- NON-FUNCTIONAL REQUIREMENTS -->
+<div class="section">
+  <h2>3. NON-FUNCTIONAL REQUIREMENTS (Yêu cầu phi chức năng)</h2>
+
+  <h3>NFR1: Performance</h3>
+  <div class="requirement">
+    <ul>
+      <li>Trang tải trong > 2 giây</li>
+      <li>Countdown timer update smooth mỗi giây</li>
+      <li>React nhanh khi user input</li>
+    </ul>
+  </div>
+
+  <h3>NFR2: Usability</h3>
+  <div class="requirement">
+    <ul>
+      <li>UI modern, responsive design</li>
+      <li>Navigation clear, dễ sử dụng</li>
+      <li>Mobile-friendly</li>
+      <li>Form validation clear, error messages hữu ích</li>
+    </ul>
+  </div>
+
+  <h3>NFR3: Security</h3>
+  <div class="requirement">
+    <ul>
+      <li>Password hashing (tối thiểu 6 ký tự)</li>
+      <li>Form validation trên client-side</li>
+      <li>User data lưu trên localStorage</li>
+    </ul>
+  </div>
+
+  <h3>NFR4: Scalability</h3>
+  <div class="requirement">
+    <ul>
+      <li>Dễ dàng thêm sản phẩm mới</li>
+      <li>Cấu trúc code clear, organized</li>
+      <li>Reusable components</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TECHNOLOGY STACK -->
+<div class="section">
+  <h2>4. TECHNOLOGY STACK</h2>
+
+  <table>
+    <tr>
+      <th>Technology</th>
+      <th>Purpose</th>
+      <th>Version</th>
+    </tr>
+    <tr>
+      <td>HTML 5</td>
+      <td>Markup & Structure</td>
+      <td>HTML5</td>
+    </tr>
+    <tr>
+      <td>CSS 3</td>
+      <td>Styling & Layout</td>
+      <td>CSS3</td>
+    </tr>
+    <tr>
+      <td>JavaScript ES6+</td>
+      <td>Interactivity & Logic</td>
+      <td>ES6+</td>
+    </tr>
+    <tr>
+      <td>localStorage</td>
+      <td>Data persistence</td>
+      <td>Web API</td>
+    </tr>
+  </table>
+</div>
+
+<!-- SITE STRUCTURE -->
+<div class="section">
+  <h2>5. WEBSITE STRUCTURE (Wireframe)</h2>
+
+  <h3>Site Map:</h3>
+  <div class="diagram">
+    <pre>
+Apple Store (Root)
+├── index.html (Home)
+│   ├── Header (Logo, Search, User, Cart)
+│   ├── Flash Sale Banner
+│   ├── Carousel (Categories)
+│   ├── Filter (Dropdownlist)
+│   └── Product Grid
+├── product.html (Detail)
+│   ├── Product Info
+│   ├── Storage Options
+│   ├── Reviews
+│   └── Add to Cart Button
+├── contact.html (Contact)
+│   ├── Contact Info
+│   └── Contact Form
+├── login.html (Login)
+│   └── Login Form
+├── register.html (Register)
+│   └── Registration Form
+├── profile.html (Profile)
+│   ├── Profile Info
+│   ├── Edit Form
+│   ├── Change Password
+│   └── Order History
+├── cart.html (Cart)
+│   ├── Cart Items
+│   ├── Total Price
+│   └── Checkout Button
+└── admin.html (Admin)
+    ├── Dashboard
+    ├── Product Management
+    ├── Order Management
+    └── User Management
+    </pre>
+  </div>
+
+  <h3>Header Layout:</h3>
+  <div class="diagram">
+    <pre>
+┌─────────────────────────────────────────────────────────┐
+│ 🍎 Apple Store | [Search Box..................] | Login | 🛒 (0) │
+└─────────────────────────────────────────────────────────┘
+    </pre>
+  </div>
+
+  <h3>Home Page Sections:</h3>
+  <div class="diagram">
+    <pre>
+┌─────────────────────────────────────────────────────────┐
+│ Header (Logo, Search, User Area, Cart)                 │
+├─────────────────────────────────────────────────────────┤
+│ ⚡ FLASH SALE | Kết thúc: 23:59:59                     │
+├─────────────────────────────────────────────────────────┤
+│ [📱 Tất cả] [iPhone 11] [iPhone 12] [...iPhone Air]   │
+├─────────────────────────────────────────────────────────┤
+│ [Filter: Model.....................]                    │
+├─────────────────────────────────────────────────────────┤
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   │
+│ │   Hot    │ │          │ │          │ │          │   │
+│ │ iPhone11 │ │ iPhone12 │ │ iPhone13 │ │ iPhone14 │   │
+│ │ 3.9M VND │ │ 5.6M VND │ │ 7.0M VND │ │ 9.2M VND │   │
+│ │ [Mua]    │ │ [Mua]    │ │ [Mua]    │ │ [Mua]    │   │
+│ └──────────┘ └──────────┘ └──────────┘ └──────────┘   │
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   │
+│ │          │ │          │ │   New    │ │          │   │
+│ │ iPhone15 │ │ iPhone16 │ │ iPhone17 │ │ iPhone Air   │
+│ │ 15.0M VND│ │ 18.6M VND│ │ 32.0M VND│ │ 28.0M VND│   │
+│ │ [Mua]    │ │ [Mua]    │ │ [Mua]    │ │ [Mua]    │   │
+│ └──────────┘ └──────────┘ └──────────┘ └──────────┘   │
+└─────────────────────────────────────────────────────────┘
+    </pre>
+  </div>
+</div>
+
+<!-- USE CASE DIAGRAM -->
+<div class="section">
+  <h2>6. USE CASE DIAGRAM</h2>
+
+  <h3>User Actors:</h3>
+  <ul>
+    <li><strong>Guest User:</strong> Người dùng chưa đăng nhập</li>
+    <li><strong>Registered User:</strong> Người dùng đã đăng ký & đăng nhập</li>
+    <li><strong>Admin:</strong> Quản trị viên hệ thống</li>
+  </ul>
+
+  <h3>Use Cases:</h3>
+  <table>
+    <tr>
+      <th>UC#</th>
+      <th>Use Case</th>
+      <th>Actor</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>UC1</td>
+      <td>Browse Products</td>
+      <td>Guest, User</td>
+      <td>Xem danh sách sản phẩm, filter, search</td>
+    </tr>
+    <tr>
+      <td>UC2</td>
+      <td>View Product Detail</td>
+      <td>Guest, User</td>
+      <td>Xem chi tiết sản phẩm, price, storage</td>
+    </tr>
+    <tr>
+      <td>UC3</td>
+      <td>Register Account</td>
+      <td>Guest</td>
+      <td>Tạo tài khoản mới với validation</td>
+    </tr>
+    <tr>
+      <td>UC4</td>
+      <td>Login</td>
+      <td>Guest</td>
+      <td>Đăng nhập vào hệ thống</td>
+    </tr>
+    <tr>
+      <td>UC5</td>
+      <td>Add to Cart</td>
+      <td>User</td>
+      <td>Thêm sản phẩm vào giỏ hàng</td>
+    </tr>
+    <tr>
+      <td>UC6</td>
+      <td>Manage Cart</td>
+      <td>User</td>
+      <td>Xem, xóa, thay đổi số lượng giỏ</td>
+    </tr>
+    <tr>
+      <td>UC7</td>
+      <td>Checkout</td>
+      <td>User</td>
+      <td>Tạo đơn hàng từ giỏ hàng</td>
+    </tr>
+    <tr>
+      <td>UC8</td>
+      <td>View Profile</td>
+      <td>User</td>
+      <td>Xem & chỉnh sửa thông tin cá nhân</td>
+    </tr>
+    <tr>
+      <td>UC9</td>
+      <td>Change Password</td>
+      <td>User</td>
+      <td>Đổi mật khẩu & bảo mật tài khoản</td>
+    </tr>
+    <tr>
+      <td>UC10</td>
+      <td>Send Contact Message</td>
+      <td>Guest, User</td>
+      <td>Gửi tin nhắn liên hệ qua form</td>
+    </tr>
+    <tr>
+      <td>UC11</td>
+      <td>Manage Products (Admin)</td>
+      <td>Admin</td>
+      <td>Thêm, sửa, xóa sản phẩm</td>
+    </tr>
+    <tr>
+      <td>UC12</td>
+      <td>View Orders (Admin)</td>
+      <td>Admin</td>
+      <td>Quản lý đơn hàng khách hàng</td>
+    </tr>
+  </table>
+</div>
+
+<!-- DATA MODEL -->
+<div class="section">
+  <h2>7. DATA MODEL</h2>
+
+  <h3>Product Entity:</h3>
+  <div class="code-block">
+{
+  id: number,
+  name: string,
+  price: { 128: price, 256: price, 512: price },
+  originalPrice: { 128: price, 256: price, 512: price },
+  discount: number (percent),
+  badge: string (Hot, New, Limited),
+  img: string (URL),
+  stock: number,
+  category: string
+}
+  </div>
+
+  <h3>User Entity:</h3>
+  <div class="code-block">
+{
+  username: string,
+  email: string,
+  password: string (hashed),
+  phone: string,
+  address: string,
+  city: string,
+  dob: date,
+  role: string (user, admin),
+  createdAt: date
+}
+  </div>
+
+  <h3>Order Entity:</h3>
+  <div class="code-block">
+{
+  id: number,
+  userId: number,
+  items: [
+    { productId, quantity, price }
+  ],
+  total: number,
+  status: string (pending, processing, shipped, delivered),
+  createdAt: date,
+  updatedAt: date
+}
+  </div>
+
+  <h3>Cart Entity:</h3>
+  <div class="code-block">
+{
+  userId: number,
+  items: [
+    { productId, quantity, selectedStorage }
+  ],
+  lastUpdated: date
+}
+  </div>
+</div>
+
+<!-- DEVELOPMENT STATUS -->
+<div class="section">
+  <h2>8. DEVELOPMENT STATUS</h2>
+
+  <table>
+    <tr>
+      <th>Component</th>
+      <th>Status</th>
+      <th>Progress</th>
+    </tr>
+    <tr>
+      <td>Home Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Login Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Register Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Contact Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Profile Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Cart Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Admin Page</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td>Form Validation</td>
+      <td><span class="status-badge status-completed">✅ Completed</span></td>
+      <td>100%</td>
+    </tr>
+  </table>
+</div>
+
+<!-- TESTING PLAN -->
+<div class="section">
+  <h2>9. TESTING PLAN</h2>
+
+  <h3>Testing Types:</h3>
+  <ul>
+    <li><strong>Unit Testing:</strong> Form validation, business logic</li>
+    <li><strong>Integration Testing:</strong> Page transitions, data flow</li>
+    <li><strong>UI/UX Testing:</strong> Visual design, responsiveness</li>
+    <li><strong>Functional Testing:</strong> Feature functionality</li>
+    <li><strong>Cross-browser Testing:</strong> Chrome, Firefox, Safari, Edge</li>
+  </ul>
+
+  <h3>Test Environment:</h3>
+  <ul>
+    <li>Browser: Chrome, Firefox, Safari, Edge</li>
+    <li>Devices: Desktop, Tablet, Mobile</li>
+    <li>Screen Resolutions: 1920x1080, 1366x768, 768x1024, 375x667</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>10. REVISION HISTORY</h2>
+
+  <table>
+    <tr>
+      <th>Version</th>
+      <th>Date</th>
+      <th>Author</th>
+      <th>Changes</th>
+    </tr>
+    <tr>
+      <td>1.0</td>
+      <td>30/03/2026</td>
+      <td>Development Team</td>
+      <td>Initial Design Document</td>
+    </tr>
+  </table>
+</div>
+
+</div>
+
+</body>
+</html>
